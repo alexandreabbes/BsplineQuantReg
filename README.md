@@ -25,13 +25,30 @@ This package is available on CRAN.
 - Displays coefficients in human readable form, local/canonical basis
 - Robust knots multiplicity management (for lower regularity at knots, such as shocks), compatible with constrained regression.
 
-## Installation
+## Online documentation
+
+`BsplineQuantReg` is fully documented with demos and vignettes. All vignettes are available in HTML at:
+
+**https://bsplinequantreg-doc.statichost.page/**
+
+The site also hosts the HTML builds of the vignettes for the graphical interface `BsplineQuantRegGui`, 
+in English, French, German, Arabic, Russian, and Chinese.
+Each language has its own section on the landing page, with direct links to the core, application, and interface vignettes.
+
+
+## Installation of 'BsplineQuantRge'
 
 ### From CRAN (stable, recommended)
 
 ```r
 install.packages("BsplineQuantReg")
 ```
+
+### From Codeberg git repository
+```{r}
+remotes::install_git("https://codeberg.org/alexandreabbes/bsplinequantreg")
+```
+
 
 ### From GitHub (development version)
 
@@ -105,30 +122,27 @@ A Docker image is available for easy deployment:
 docker pull ghcr.io/alexandreabbes/bsplinequantreggui:latest
 docker run -p 3838:3838 ghcr.io/alexandreabbes/bsplinequantreggui:latest
 ```
+
 Then open http://localhost:3838 in your browser.
 
 
-### Installation
+### Installation of the graphical interface
 
 ```{r}
-# Install from "CRAN"
-remotes::install("alexandreabbes/bsplinequantreggui")
+# Install the GUI from "CRAN"
+install.package('BsplineQuantRegGui')
 ```
 
 ```{r}
+# Install from Codeberg git repository
+remotes::install_git("https://codeberg.org/alexandreabbes/bsplinequantreggui")
+```
+
+```
 # Install from GitHub
-install.packages("alexandreabbes/bsplinequantreggui")
+remotes::install_github("alexandreabbes/bsplinequantreggui")
 ```
 
-## Online documentation
-
-`BsplineQuantReg` is fully documented with demos and vignettes. All vignettes are available in HTML at:
-
-**https://bsplinequantreg-doc.statichost.page/**
-
-The site also hosts the HTML builds of the vignettes for the graphical interface `BsplineQuantRegGui`, 
-in English, French, German, Arabic, Russian, and Chinese.
-Each language has its own section on the landing page, with direct links to the core, application, and interface vignettes.
 
 ## Related Packages
 
