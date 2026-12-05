@@ -16,7 +16,7 @@ Version=0.2.7
 - error caused by verbose=TRUE in spline_eval
 - bad transpositon of coeff in Bsplinetopp when the matrix of coeff is squared
 - verbose comment in makepp
-- remove waste bspline_base2 useseless function (old debug purpose, forgotten)
+- remove waste bspline_base2 useseless function (old debug purpose, forgotten in 9.2.6)
 - some mistake in Bspline_base() function help
 - view_basis() adapt ylim to the yvalues
 - export and description for "bspline_to_deriv_coeffs_general()""

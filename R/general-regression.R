@@ -137,7 +137,7 @@ if (degree==5){
   if (any(convcons!= 0 ) || any(der3cons!= 0 )   ){
     if (verbose) cat("constraints are applied")
 
-  deriv_data <- bspline_to_deriv_coeffs_general(BB)
+  deriv_data <- bspline_to_deriv_coeffs_quintic(BB)
 
   # Derivative coefficients
   # deriv1_coeffs <- deriv_data$d1  # [kn, N, 4] for first derivative at knots # unused

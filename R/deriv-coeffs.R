@@ -1,3 +1,6 @@
+#bspline_to_deriv_coeffs_cubic, bspline_to_deriv_coeffs_quart, bspline_to_deriv_coeffs_quad, bspline_to_deriv_coeffs_lin,
+# bspline_to_deriv_coeffs_general
+
 #' normalized first and second derivative coefficients on each interval.
 #' for a cubic B-spline basis
 #'
@@ -319,9 +322,9 @@ bspline_to_deriv_coeffs_lin <- function(tn,
 
 
 
-#' Derivative Coefficients of a General B-Spline Basis
+#' Derivative Coefficients of a quintic B-Spline Basis
 #'
-#' For a B-spline basis of arbitrary degree \eqn{d \ge 1} built on a knot
+#' For a B-spline basis of  degree 5 built on a knot
 #' vector \code{knot}, this helper returns the polynomial coefficients of the
 #' second and third derivatives of every basis function on every knot
 #' interval. These coefficients are the building blocks used by the
@@ -330,15 +333,12 @@ bspline_to_deriv_coeffs_lin <- function(tn,
 #' On each interval \eqn{[t_i, t_{i+1}]}, every B-spline basis function
 #' \eqn{B_j} is a polynomial of degree \eqn{d}. Writing it in the local
 #' normalized variable \eqn{u \in [0,1]} as
-#' \SplinePolynQuantdeqn{B_j(u) = a_0 + a_1 u + a_2 u^2 + a_3 u^3 + a_4 u^4,}
+#' \eqn{B_j(u) = a_0 + a_1 u + a_2 u^2 + a_3 u^3 + a_4 u^4,}
 #' the second and third derivatives are
 #' \deqn{B_j''(u) = 2a_2 + 6a_3 h\,u + 12a_4 h^2 u^2,}
 #' \deqn{B_j'''(u) = 6a_3 h + 24a_4 h^2 u,}
 #' where \eqn{h = t_{i+1} - t_i} is the width of the interval. The function
-#' returns the coefficients of these two polynomials, stored so that
-#' \code{d2[i, j, ]} and \code{d3[i, j, ]} can be contracted with the spline
-#' coefficient vector \code{alpha} to obtain the second and third derivative
-#' of the fitted spline on interval \code{i}.
+#' returns the coefficients of these two polynomials.
 #'
 #' @param BB A list describing the B-spline basis, as produced by
 #'   \code{\link{Bspline_base}}. It must contain at least the elements
@@ -370,11 +370,7 @@ bspline_to_deriv_coeffs_lin <- function(tn,
 #' derivative polynomial on \eqn{[0,1]}.
 #'
 #' The first derivative \code{d1} is intentionally **not** returned by this
-#' helper: it is not needed by the Karlin–Studden constraints implemented in
-#' the current version of the package. Monotonicity constraints are handled
-#' by the lower-degree constructors (\code{SplineLinearQuant},
-#' \code{SplineQuadraticQuant}, \code{SplineCubicQuant},
-#' \code{SplineQuarticQuant}) through their own derivative machinery.
+#' helper.
 #'
 #' @seealso
 #' \code{\link{Bspline_base}}, \code{\link{Bspline_base_deriv}},
@@ -383,47 +379,25 @@ bspline_to_deriv_coeffs_lin <- function(tn,
 #'
 #' @examples
 #' ## ---- Example 1: cubic spline on [0, 1] with 3 interior knots ----
-#' knot <- seq(0, 1, length.out = 5)          # 0, 0.25, 0.5, 0.75, 1
-#' BB   <- Bspline_base(knot, degree = 3)
-#' dc   <- bspline_to_deriv_coeffs_general(BB)
+#' knot <- knot <- c(rep(0,5),seq(0, 1, length.out = 5),rep(1,5))          # 0, 0.25, 0.5, 0.75, 1
+#' BB   <- Bspline_base(knot, degree = 5)
+#' dc   <- bspline_to_deriv_coeffs_quintic(BB)
 #'
-#' # d2 has dimension c(kn, N, 4) = c(4, 7, 4)
+#' # d2 has dimension c(kn, N, 4) = c(4, 9, 4)
 #' dim(dc$d2)
-#' # d3 has dimension c(kn, N, 3) = c(4, 7, 3)
+#' # d3 has dimension c(kn, N, 3) = c(4, 9, 3)
 #' dim(dc$d3)
 #'
-#' ## ---- Example 2: check the second derivative at the left knot ----
-#' # B_j''(u = 0) is the constant term a0 of d2[i, j, ]
-#' i <- 1; j <- 3
-#' B_j_second_deriv_at_left_knot <- dc$d2[i, j, 4]
-#'
-#' ## ---- Example 3: quartic basis on an irregular knot grid ----
-#' knot <- c(0, 0.1, 0.3, 0.6, 1)
-#' BB   <- Bspline_base(knot, degree = 4)
-#' dc   <- bspline_to_deriv_coeffs_general(BB)
-#' stopifnot(
-#'   identical(dim(dc$d2), c(4L, 8L, 4L)),
-#'   identical(dim(dc$d3), c(4L, 8L, 3L))
-#' )
-#'
-#' ## ---- Example 4: sign of the third derivative on interval 2 ----
-#' # For a linear third derivative, the sign on the whole interval is
-#' # determined by the two endpoint values of d3[i, j, ]:
-#' i <- 2; j <- 1
-#' a2 <- dc$d3[i, j, 1]; a1 <- dc$d3[i, j, 2]; a0 <- dc$d3[i, j, 3]
-#' value_at_u0 <- a0
-#' value_at_u1 <- a2 + a1 + a0
-#' c(left = value_at_u0, right = value_at_u1)
-#'
 #' @export
-bspline_to_deriv_coeffs_general <- function(BB,
+bspline_to_deriv_coeffs_quintic <- function(BB,
                                             x_values = 0)
 {
   knot   <- BB$knot
   degree <- BB$degree
   kn     <- length(knot) - 1
   N      <- kn + degree
-
+  if (degree!=5) {stop('Use this function with degree 5 splines only')
+     }
   # Extended knot vector
   sn <- c(rep(knot[1], degree), knot, rep(knot[kn + 1], degree))
 
@@ -459,8 +433,8 @@ bspline_to_deriv_coeffs_general <- function(BB,
     yvalues <- 0
   }
 
-  return(list(d0 = yvalues, d1 = deriv1_coeffs))
-  return(list(yvalues,
+  #return(list(d0 = yvalues, d1 = deriv1_coeffs))
+  return(list(d0=yvalues,
     d2 = deriv2_coeffs,
     d3 = deriv3_coeffs
   ))

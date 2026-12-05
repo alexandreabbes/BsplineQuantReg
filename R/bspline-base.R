@@ -261,7 +261,7 @@ Bspline_base_deriv <- function(Bsbasis,
 #' @return Either a callable function can be called as `Bspline(x)`, with
 #'         class ('callable_spline'), and all parameters as attributes
 #'         or the list of parameters with an additional 'non_callable_spline' classe.
-#'@example
+#' @examples
 #'# 2 ways for creating a bspline:
 #'#1. using a basis
 #'sn <- c(0,0,0,0,1,2,3,4,5,5,5,5)
