@@ -26,8 +26,8 @@ Description: Quantile regression with B-splines under shape constraints.
     equivalent Python package is available at
     <https://pypi.org/project/BsplineQuantRegpy/>.
 License: GPL-3
-URL: https://github.com/alexandreabbes/BsplineQuantReg
-BugReports: https://github.com/alexandreabbes/BsplineQuantReg/issues
+URL: https://codeberg.org/alexandreabbes/BsplineQuantReg
+BugReports: https://codeberg.org/alexandreabbes/BsplineQuantReg/issues
 Depends: R (>= 4.5.0)
 Imports: CVXR, ECOSolveR, utils
 Suggests: clarabel, 
