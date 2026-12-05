@@ -9,6 +9,7 @@ on:
 jobs:
   mirror:
     runs-on: ubuntu-latest
+    steps:
       - name: Clone Codeberg mirror
         run: |
-          git clone --mirror https://codeberg.org/alexandreabbes/bsplinequantreg.git repo.git
+         git clone --mirror https://codeberg.org/alexandreabbes/bsplinequantreg.git repo.git
