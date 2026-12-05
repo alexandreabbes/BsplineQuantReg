@@ -3,28 +3,12 @@ name: Mirror from Codeberg
 on:
   schedule:
     # Toutes les 6 heures (à ajuster selon vos besoins)
-    - cron: '0 */24 * * *'
+    - cron: '0 */ * * *'
   workflow_dispatch:  # Déclenchement manuel possible
 
 jobs:
   mirror:
     runs-on: ubuntu-latest
-    steps:
-      - name: Setup SSH for Codeberg
-        uses: webfactory/ssh-agent@v0.9.1
-        with:
-          ssh-private-key: ${{ secrets.CODEBERG_SSH_KEY }}
-
-      - name: Add Codeberg to known_hosts
-        run: |
-          mkdir -p ~/.ssh
-          echo "codeberg.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVIC02vnjFyL+I4RHfvIGNtOgJMe769VTF1VR4EB3ZB" >> ~/.ssh/known_hosts
-
       - name: Clone Codeberg mirror
         run: |
-          git clone --mirror git@codeberg.org:alexandreabbes/bsplinequantreg.git repo.git
-
-      - name: Push to GitHub
-        run: |
-          cd repo.git
-          git push --mirror https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/alexandreabbes/bsplinequantreg.git
+          git clone --mirror https://codeberg.org/alexandreabbes/bsplinequantreg.git repo.git
