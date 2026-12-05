@@ -3,7 +3,7 @@ name: Mirror from Codeberg
 on:
   schedule:
     # Toutes les 6 heures (à ajuster selon vos besoins)
-    - cron: '0 */ * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:  # Déclenchement manuel possible
 
 jobs:
